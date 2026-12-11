@@ -1,9 +1,10 @@
 #include "RosterManager.hpp"
+#include "DataParser.hpp"
 
 #include <algorithm>
 
 // helper that checks if a player is already on the roster
-bool Rostermanager::isDuplicate(const Player& candidate) const {
+bool RosterManager::isDuplicate(const Player& candidate) const {
     return std::any_of(players_.begin(), players_.end(),
                        [&candidate](const Player& existing) {
                             return existing.name == candidate.name && 
@@ -38,10 +39,10 @@ bool RosterManager::loadFromCsv(const std::string& filePath,
 
     // try adding each parsed player; report duplicates without aborting the batch
     for (std::size_t i = 0; i < parsedPlayers.size(); i++) {
-        stda::string addError;
+        std::string addError;
         if (!addPlayer(parsedPlayers[i], addError)) {
             errors.push_back("Player '" + parsedPlayers[i].name + "' on team '" +
-                              parsedPlayers[i].team "': " + addError);
+                              parsedPlayers[i].team + "': " + addError);
         }
     }
 
@@ -49,9 +50,9 @@ bool RosterManager::loadFromCsv(const std::string& filePath,
 }
 
 // looks up a single player by name, returning std::nullopt if not found
-std::optional<Player> RosterManager::findPlayerByName(std::string_view name) const {
+std::optional<Player> RosterManager::findPlayersByName(std::string_view name) const {
     const auto it = std::find_if(players_.begin(), players_.end(),
-                                 [name](const Player& p) { return p.name == name; })
+                                 [name](const Player& p) { return p.name == name; });
     if (it == players_.end()) {
         return std::nullopt;
     }
@@ -59,7 +60,7 @@ std::optional<Player> RosterManager::findPlayerByName(std::string_view name) con
 }
 
 // looks up all players on a team, returning an empty vector if none are found
-std::vector<Player> RosterManager::getPlayerByTeam(std::string_view team) const {
+std::vector<Player> RosterManager::getPlayersByTeam(std::string_view team) const {
     std::vector<Player> matches;
     for (const Player& p : players_) {
         if (p.team == team) {
@@ -70,7 +71,7 @@ std::vector<Player> RosterManager::getPlayerByTeam(std::string_view team) const 
     return matches;
 }
 
-// filters players across any combination of name, team, and league. 
+// filters players across any non-empty combination of name, team, and league. 
 std::vector<Player> RosterManager::findPlayers(std::string_view name,
                                                std::string_view team,
                                                std::string_view league) const {

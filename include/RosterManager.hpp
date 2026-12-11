@@ -19,12 +19,16 @@ public:
         bool loadFromCsv(const std::string& filePath, std::vector<std::string>& errors);
 
         // returns the matching player if found, or std::nullopt if not found
-        std::optional<Player> findPlayerByName(std::string_view name) const;
+        std::optional<Player> findPlayersByName(std::string_view name) const;
 
         // returns all players matching a given team or league
         std::vector<Player> getPlayersByTeam(std::string_view team) const;
         std::vector<Player> getPlayersByLeague(std::string_view league) const;
 
+        // Filter across any non-empty combination of name, team, and leauge. 
+        std::vector<Player> findPlayers(std::string_view name,
+                                        std::string_view team,
+                                        std::string_view league) const;
         std::size_t playerCount() const;
         long long totalSalary() const;
 
