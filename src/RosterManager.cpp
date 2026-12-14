@@ -71,6 +71,17 @@ std::vector<Player> RosterManager::getPlayersByTeam(std::string_view team) const
     return matches;
 }
 
+std::vector<Player> RosterManager::getPlayersByLeague(std::string_view league) const {
+    std::vector<Player> matches;
+    for (const Player& p : players_) {
+        if (p.league == league) {
+            matches.push_back(p);
+        }
+    }
+
+    return matches;
+}
+
 // filters players across any non-empty combination of name, team, and league. 
 std::vector<Player> RosterManager::findPlayers(std::string_view name,
                                                std::string_view team,

@@ -65,7 +65,7 @@ int main() {
     }
 
     // Exercise single-player lookup for both an expected hit and an expected miss.
-    const auto found = manager.findPlayerByName("Roman Burki");
+    const auto found = manager.findPlayersByName("Roman Burki");
     std::cout << "--- Lookup by Name: 'Roman Burki' ---\n";
 
     if (found.has_value()) {
@@ -74,5 +74,35 @@ int main() {
         std::cout << " Not found\n";
     }
 
-    const auto missing - manager.findPlayerByName("Unknown Player");
+    const auto missing = manager.findPlayersByName("Unknown Player");
+    std::cout << "--- Lookup by Name: 'Uknown Player' ---\n";
+    std::cout << (missing.has_value()
+                    ? " Found\n"
+                    : " Not found (std::nullopt)\n\n");
+
+    // Exercise team, league, and multi-criteria filtering methods.
+    const auto bluesRoster = manager.getPlayersByTeam("St. Louis Blues");
+    std::cout << "--- St. Louis Count: " << bluesRoster.size() << " ---\n";
+
+    for (std::size_t i = 0; i < bluesRoster.size() && i < 3; ++i) {
+        printPlayer(bluesRoster[i]);
+    }
+
+    const auto mlbRoster = manager.getPlayersByLeague("MLB");
+    std::cout << "\n--- MLB Players Count: " << mlbRoster.size() << " ---\n";
+
+    const auto filtered = manager.findPlayers("", "Chicago Bears", "NFL");
+    std::cout << "--- Filter (name='', team='Chicago Bears', league='NFL'): "
+              << filtered.size() << " matches ---\n\n";
+
+    // Surface any parse or duplicate errors collected during loading.
+    if (!errors.empty()) {
+        std::cout << "--- Collected Errors (" << errors.size() << ") ---\n";
+
+        for (const std::string& err : errors) {
+            std::cout << " * " << err << "\n";
+        }
+    }
+
+    return 0;
 }
