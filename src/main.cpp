@@ -14,7 +14,7 @@ namespace {
                   << " | $" << player.salary
                   << " | " << player.rosterStatus
                   << " | " << player.team
-                  << " ( " << player.league << ")/n";
+                  << " ( " << player.league << ")\n";
     }
 }
 
@@ -24,10 +24,10 @@ int main() {
 
     // Load multiple league CSV files into a single shared roster manager.
     const std::vector<std::string> csvFiles = {
-        "st_louis_city_sc_2026_roster.csv",
-        "st_louis_cardinals_2026_roster.csv",
-        "chicago_bears_2026_roster.csv",
-        "st_louis_blues_2026_27_roster.csv"
+        "data/st_louis_city_sc_2026_roster.csv",
+        "data/st_louis_cardinals_2026_roster.csv",
+        "data/chicago_bears_2026_roster.csv",
+        "data/st_louis_blues_2026_27_roster.csv"
     };
 
     for (const std::string& file : csvFiles) {
@@ -75,7 +75,7 @@ int main() {
     }
 
     const auto missing = manager.findPlayersByName("Unknown Player");
-    std::cout << "--- Lookup by Name: 'Uknown Player' ---\n";
+    std::cout << "--- Lookup by Name: 'Unkown Player' ---\n";
     std::cout << (missing.has_value()
                     ? " Found\n"
                     : " Not found (std::nullopt)\n\n");

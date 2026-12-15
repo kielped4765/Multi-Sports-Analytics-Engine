@@ -1,0 +1,5 @@
+name,jerseyNumber,position,salary,rosterStatus,league,team
+Roman Burki,1,Goalkeeper,1850000,Active,MLS,St. Louis CITY SC
+Celio Pompeu,11,Forward,520000,Active,MLS,St. Louis CITY SC
+Roman Burki,1,Goalkeeper,1850000,Active,MLS,St. Louis CITY SC
+broken_row_missing_columns,44,Midfielder
